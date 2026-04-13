@@ -1,0 +1,183 @@
+============================================================
+  SUGERENCIAS DE ESTANDARIZACIÓN DE DATOS - v2.3 (FUTURO)
+  Sistema de Inventario de Equipos — Alcaldía
+  Fecha: Marzo 2026
+============================================================
+
+Este documento recoge las propuestas para reducir la variación
+de datos entre diferentes usuarios del sistema. Estas mejoras
+NO están implementadas aún; son una hoja de ruta para la v2.3.
+
+------------------------------------------------------------
+1. CAMPO: RESPONSABLE / USUARIO
+------------------------------------------------------------
+PROBLEMA: Cada usuario escribe el nombre de forma diferente.
+  Ejemplos: "Juan Perez", "JUAN PEREZ", "juan perez", "J. Perez"
+
+PROPUESTA:
+  - Aplicar formato "Título" automáticamente al perder el foco
+    (primera letra de cada palabra en mayúscula).
+  - Agregar una tabla de personas en la BD para seleccionar
+    de una lista (similar a secretarías), con opción de agregar
+    nuevas.
+  - Mostrar sugerencias mientras se escribe (autocomplete)
+    basadas en nombres ya registrados.
+
+------------------------------------------------------------
+2. CAMPO: NOMBRE DEL EQUIPO
+------------------------------------------------------------
+PROBLEMA: No hay convención de nomenclatura.
+  Ejemplos: "PC-001", "pc001", "Escritorio Hacienda 3",
+            "DESK-HAC-03"
+
+PROPUESTA:
+  - Definir una convención oficial: [TIPO]-[SECRETARIA]-[NÚMERO]
+    Ejemplo: DESK-HAC-001, PORT-EDU-005, AIO-PLA-002
+  - Agregar validación de formato con expresión regular opcional
+    (no obligatoria para no bloquear datos históricos).
+  - Campo con instrucción visible de ejemplo.
+
+------------------------------------------------------------
+3. CAMPO: PROCESADOR
+------------------------------------------------------------
+PROBLEMA: Se escribe de formas muy distintas.
+  Ejemplos: "Intel Core i5", "i5-8400", "Core i5 8th Gen",
+            "Intel i5", "AMD Ryzen 5 3500U"
+
+PROPUESTA:
+  - Convertir a lista desplegable con los procesadores más
+    comunes (i3, i5, i7, i9, Ryzen 3/5/7, Celeron, Pentium).
+  - Mantener campo de texto adicional para especificar el
+    modelo exacto (generación, número de serie del proc).
+  - Separar Marca del procesador (Intel / AMD) en un combo
+    y el modelo en texto.
+
+------------------------------------------------------------
+4. CAMPO: CAPACIDAD DE ALMACENAMIENTO
+------------------------------------------------------------
+PROBLEMA: Formatos inconsistentes.
+  Ejemplos: "500 GB HDD", "500GB", "1TB SSD", "1 TB",
+            "256 SSD + 1TB HDD"
+
+PROPUESTA:
+  - Separar en dos subcampos: Capacidad (numérico + unidad)
+    y Tipo (HDD / SSD / NVMe / Híbrido).
+  - Usar combos: unidad [GB / TB], tipo [HDD / SSD / NVMe].
+  - Si hay dos unidades de almacenamiento, ofrecer un segundo
+    conjunto de campos opcional.
+
+------------------------------------------------------------
+5. CAMPO: MARCA
+------------------------------------------------------------
+PROBLEMA: Marcas escritas de forma diferente.
+  Ejemplos: "Dell", "DELL", "dell", "HP", "Hewlett Packard",
+            "Lenovo", "LENOVO"
+
+PROPUESTA:
+  - Convertir a lista desplegable con las marcas registradas:
+    Dell, HP, Lenovo, Asus, Acer, Apple, Samsung, Toshiba,
+    MSI, Gigabyte, Huawei, Otra.
+  - Si se elige "Otra", habilitar campo de texto.
+  - Normalizar en BD: primera letra mayúscula, resto minúscula
+    (excepto siglas como HP, MSI).
+
+------------------------------------------------------------
+6. CAMPO: DIRECCIÓN MAC
+------------------------------------------------------------
+ESTADO ACTUAL: Ya existe validación de formato XX:XX:XX:XX:XX:XX.
+PROPUESTA ADICIONAL:
+  - Convertir automáticamente a mayúsculas al escribir.
+  - Aceptar también el formato XX-XX-XX-XX-XX-XX y convertirlo
+    internamente a XX:XX:XX:XX:XX:XX.
+  - Agregar botón para copiar la MAC al portapapeles.
+
+------------------------------------------------------------
+7. CAMPO: UBICACIÓN / OFICINA
+------------------------------------------------------------
+PROBLEMA: Sin estandarización.
+  Ejemplos: "piso 2", "Piso 2", "2do piso", "segundo piso"
+
+PROPUESTA:
+  - El campo PISO ya es numérico, por lo que UBICACIÓN
+    debería ser el bloque/ala/edificio y OFICINA el número
+    o nombre de la sala.
+  - Definir convención: UBICACIÓN = Bloque/Edificio (texto
+    corto, máx. 30 caracteres); OFICINA = Número o nombre
+    (texto corto, máx. 30 caracteres).
+  - Mostrar en la interfaz ejemplos: "Bloque A", "Edificio Central".
+
+------------------------------------------------------------
+8. CAMPO: SERIAL
+------------------------------------------------------------
+PROBLEMA: Sin validación, se ingresan con o sin guiones,
+  espacios, en mayúsculas o minúsculas.
+
+PROPUESTA:
+  - Convertir automáticamente a mayúsculas.
+  - Eliminar espacios al inicio y al final (strip).
+  - Agregar validación opcional de longitud mínima (p.ej. 5 caracteres).
+
+------------------------------------------------------------
+9. CAMPO: OBSERVACIONES / CAPACIDADES ADICIONALES
+------------------------------------------------------------
+PROBLEMA: Campo libre, difícil de filtrar o reportar.
+
+PROPUESTA:
+  - Agregar etiquetas (tags) predefinidas que el usuario puede
+    seleccionar (p. ej: "Sin mouse", "Sin teclado", "Batería dañada",
+    "Pantalla con falla", "Requiere mantenimiento").
+  - El campo de texto libre se mantiene para complementar.
+  - Esto permitirá filtrar en reportes por tipo de problema.
+
+------------------------------------------------------------
+10. CAMPO: FECHA DE FABRICACIÓN
+------------------------------------------------------------
+PROBLEMA: Algunos equipos tienen fechas incorrectas o de
+  registro como fabricación.
+
+PROPUESTA:
+  - Agregar un selector de fecha (DatePicker) para evitar
+    errores de formato.
+  - Validar que el año esté entre 1990 y el año actual.
+  - Diferenciar visualmente entre "Fecha de fabricación"
+    (año del equipo) y "Fecha de adquisición" (cuándo llegó
+    a la alcaldía) — puede ser útil agregarlo como campo extra.
+
+------------------------------------------------------------
+11. CONSISTENCIA GENERAL — MAYÚSCULAS/MINÚSCULAS
+------------------------------------------------------------
+PROPUESTA:
+  - Aplicar strip() a todos los campos de texto al guardar
+    (ya implementado parcialmente).
+  - Para campos de nombre propio (Responsable, Usuario,
+    Ubicación, Oficina), aplicar .title() automáticamente.
+  - Para campos técnicos (Serial, MAC), aplicar .upper().
+  - Para el resto (Observaciones, Capacidades), respetar
+    lo que escribe el usuario, solo hacer strip().
+
+------------------------------------------------------------
+12. FILTROS Y BÚSQUEDA EN LA TABLA
+------------------------------------------------------------
+PROPUESTA:
+  - Agregar barra de búsqueda rápida sobre la tabla para
+    filtrar por responsable, secretaría o placa sin recargar.
+  - Agregar filtros desplegables por Secretaría, Tipo,
+    Sistema Operativo y Estado.
+  - Esto facilitaría encontrar equipos específicos sin
+    necesidad de exportar a Excel.
+
+------------------------------------------------------------
+PRIORIDAD SUGERIDA PARA v2.3:
+------------------------------------------------------------
+  Alta:    1 (Responsable autocomplete), 5 (Marca lista),
+           12 (Barra de búsqueda)
+  Media:   3 (Procesador lista), 4 (Almacenamiento),
+           6 (MAC auto-formato), 11 (mayúsculas auto)
+  Baja:    2 (Nomenclatura equipos), 7 (Ubicación convención),
+           8 (Serial validación), 9 (Tags observaciones),
+           10 (DatePicker + fecha adquisición)
+
+============================================================
+  FIN DEL DOCUMENTO
+============================================================
+

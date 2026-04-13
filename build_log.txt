@@ -1,0 +1,84 @@
+853 INFO: PyInstaller: 6.19.0, contrib hooks: 2026.1
+854 INFO: Python: 3.14.0
+925 INFO: Platform: Windows-11-10.0.26200-SP0
+925 INFO: Python environment: C:\Users\elica\OneDrive\Desktop\Alcaldia\Cubo\Inventario\.venv
+932 INFO: Removing temporary files and cleaning cache in C:\Users\elica\AppData\Local\pyinstaller
+954 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Scripts\\pyinstaller.exe',
+ 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Scripts\\python314.zip',
+ 'C:\\Python314\\DLLs',
+ 'C:\\Python314\\Lib',
+ 'C:\\Python314',
+ 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv',
+ 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages',
+ 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\src\\app']
+2035 INFO: Appending 'datas' from .spec
+2036 INFO: checking Analysis
+2036 INFO: Building Analysis because Analysis-00.toc is non existent
+2036 INFO: Looking for Python shared library...
+2036 INFO: Using Python shared library: C:\Users\elica\OneDrive\Desktop\Alcaldia\Cubo\Inventario\.venv\Scripts\python314.dll
+2036 INFO: Running Analysis Analysis-00.toc
+2036 INFO: Target bytecode optimization level: 0
+2036 INFO: Initializing module dependency graph...
+2039 INFO: Initializing module graph hook caches...
+2137 INFO: Analyzing modules for base_library.zip ...
+7232 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8931 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10428 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10542 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+24082 INFO: Caching module dependency graph...
+24155 INFO: Analyzing C:\Users\elica\OneDrive\Desktop\Alcaldia\Cubo\Inventario\.venv\src\app\main.py
+24208 INFO: Processing standard module hook 'hook-psycopg2.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+24631 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+24721 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+24850 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+24860 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+26031 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+26861 INFO: Processing standard module hook 'hook-openpyxl.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27330 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+30042 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+30448 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+34916 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+39176 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+39184 INFO: SetuptoolsInfo: initializing cached setuptools info...
+44557 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+47002 INFO: Analyzing hidden import 'PIL.Image'
+47002 ERROR: Hidden import 'PIL.Image' not found
+47002 INFO: Analyzing hidden import 'PIL.ImageTk'
+47002 ERROR: Hidden import 'PIL.ImageTk' not found
+47002 INFO: Processing module hooks (post-graph stage)...
+47021 WARNING: Hidden import "mx.DateTime" not found!
+47337 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+47361 INFO: Performing binary vs. data reclassification (933 entries)
+61120 INFO: Looking for ctypes DLLs
+61319 INFO: Analyzing run-time hooks ...
+61324 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+61356 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+61393 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+61400 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+61468 INFO: Creating base_library.zip...
+61507 INFO: Looking for dynamic libraries
+63707 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\numpy.libs', 'C:\\Users\\elica\\OneDrive\\Desktop\\Alcaldia\\Cubo\\Inventario\\.venv\\Lib\\site-packages\\psycopg2.libs']
+63707 INFO: Extra DLL search directories (PATH): []
+65372 INFO: Warnings written to C:\Temp\InventarioBuild\build\SistemaInventario\warn-SistemaInventario.txt
+65550 INFO: Graph cross-reference written to C:\Temp\InventarioBuild\build\SistemaInventario\xref-SistemaInventario.html
+65700 INFO: checking PYZ
+65700 INFO: Building PYZ because PYZ-00.toc is non existent
+65701 INFO: Building PYZ (ZlibArchive) C:\Temp\InventarioBuild\build\SistemaInventario\PYZ-00.pyz
+66475 INFO: Building PYZ (ZlibArchive) C:\Temp\InventarioBuild\build\SistemaInventario\PYZ-00.pyz completed successfully.
+66560 INFO: checking PKG
+66560 INFO: Building PKG because PKG-00.toc is non existent
+66560 INFO: Building PKG (CArchive) SistemaInventario_v3.2.pkg
+73518 INFO: Building PKG (CArchive) SistemaInventario_v3.2.pkg completed successfully.
+73550 INFO: Bootloader C:\Users\elica\OneDrive\Desktop\Alcaldia\Cubo\Inventario\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+73550 INFO: checking EXE
+73551 INFO: Building EXE because EXE-00.toc is non existent
+73551 INFO: Building EXE from EXE-00.toc
+73551 INFO: Copying bootloader EXE to C:\Temp\InventarioBuild\dist\SistemaInventario_v3.2.exe
+73699 INFO: Copying icon to EXE
+73807 INFO: Copying 0 resources to EXE
+73807 INFO: Embedding manifest in EXE
+73998 INFO: Appending PKG archive to EXE
+74191 INFO: Fixing EXE headers
+77608 INFO: Building EXE from EXE-00.toc completed successfully.
+77639 INFO: Build complete! The results are available in: C:\Temp\InventarioBuild\dist

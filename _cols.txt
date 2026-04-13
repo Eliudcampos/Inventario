@@ -1,0 +1,24 @@
+0 - Código Inventario
+1 - Usuario
+2 - Ubicación
+3 - Cargo
+4 - Tipo de Equipo
+5 - Marca
+6 - Modelo
+7 - Responsble
+8 - Nombre del equipo
+9 - Mac
+10 - Serial
+11 - Procesador
+12 - Fecha lanzamiento procesador 
+13 - RAM TIPO (GB/Mhz)
+14 - Disco Duro (Capacidad)
+15 - Disco Duro (Tipo)
+16 - Sistema Operativo
+17 - Estado del Equipo
+18 - Fecha Diagnóstico
+19 - Observaciones Técnicas
+20 - Programas
+21 - Recomendación
+22 - Observaciones
+23 - Uso del equipo

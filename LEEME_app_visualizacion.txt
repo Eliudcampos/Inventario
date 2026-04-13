@@ -1,0 +1,22 @@
+APP VISUALIZACION v1.1
+======================
+
+Ubicacion del codigo:
+  app_visualizacion\
+
+Copia tecnica de respaldo usada durante la preparacion:
+  .venv\src\app_visualizacion\
+
+Esta version es SOLO de consulta:
+  - Ver datos del inventario
+  - Buscar y abrir detalles
+  - Configurar columnas visibles
+  - Exportar a Excel
+  - No permite crear, editar ni eliminar registros
+
+Archivos de apoyo creados:
+  - INICIAR_APP_VISUALIZACION.bat
+  - CREAR_EXE_VISUALIZACION.bat
+  - build_exe_visualizacion.py
+  - SistemaInventarioVisualizacion.spec
+

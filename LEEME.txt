@@ -1,0 +1,18 @@
+SISTEMA DE INVENTARIO DE EQUIPOS
+=================================
+
+INSTALACION (PRIMERA VEZ):
+1. Ejecutar: CONFIGURAR_BD.bat
+2. Ejecutar: OPTIMIZAR_DB.bat
+
+USO NORMAL:
+1. Doble clic en: INICIAR_APP.bat
+
+EJECUTABLE:
+- El ejecutable esta en: dist\SistemaInventario.exe
+- Puede copiarse a cualquier equipo sin instalar nada
+- Requiere conexion a internet para acceder a la base de datos
+
+SOPORTE:
+Contactar al area de TICs de la Alcaldia
+
